@@ -1,0 +1,74 @@
+:root {
+  --blue-50: #e9f8ff;
+  --blue-100: #c8efff;
+  --blue-500: #1a79d8;
+  --ink: #17324d;
+  --muted: #50687f;
+  --white: #ffffff;
+  --green: #16a667;
+  --green-soft: #dcfbea;
+  --red: #d93045;
+  --red-soft: #ffe1e7;
+  --shadow: 0 18px 36px rgba(21, 68, 111, 0.16);
+}
+
+/* Base visual limpia y con buen contraste. */
+* { box-sizing: border-box; }
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  background: radial-gradient(circle at top left, rgba(255,255,255,.95), transparent 34rem), linear-gradient(135deg, var(--blue-50), var(--blue-100) 48%, #f5fcff);
+}
+button, .object-card { font-family: inherit; }
+
+.game-shell { width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 32px 0 40px; }
+.game-header { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; }
+.eyebrow { margin: 0 0 8px; color: #0e6ab9; font-size: .9rem; font-weight: 800; letter-spacing: 0; text-transform: uppercase; }
+h1 { max-width: 720px; margin: 0; font-size: clamp(2rem, 4vw, 4.2rem); line-height: 1.03; }
+
+/* Marcador superior. */
+.score-panel { display: grid; grid-template-columns: repeat(4, minmax(92px, 1fr)); gap: 10px; min-width: min(560px, 100%); }
+.score-item { display: grid; gap: 4px; padding: 13px 14px; border: 2px solid rgba(26,121,216,.18); border-radius: 8px; background: rgba(255,255,255,.82); box-shadow: 0 10px 24px rgba(21,68,111,.09); }
+.score-item span { color: var(--muted); font-size: .82rem; font-weight: 700; }
+.score-item strong { color: var(--ink); font-size: 1.35rem; }
+.game-instruction { margin: 22px 0 20px; color: var(--muted); font-size: 1.08rem; font-weight: 700; }
+
+/* Tarjetas de objetos. */
+.cards-grid { display: grid; grid-template-columns: repeat(5, minmax(150px, 1fr)); gap: 18px; }
+.object-card { position: relative; display: grid; gap: 12px; min-height: 245px; padding: 18px 16px 20px; border: 3px solid transparent; border-radius: 8px; color: var(--ink); background: var(--white); box-shadow: var(--shadow); cursor: pointer; transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, background-color 180ms ease; }
+.object-card:hover, .object-card:focus-visible { transform: translateY(-6px) scale(1.015); border-color: rgba(26,121,216,.45); box-shadow: 0 24px 42px rgba(21,68,111,.22); outline: none; }
+.object-card img { width: 100%; height: 150px; object-fit: contain; pointer-events: none; }
+.object-card span { align-self: end; min-height: 48px; display: grid; place-items: center; font-size: 1.04rem; font-weight: 800; line-height: 1.18; text-align: center; }
+.object-card.correct { border-color: var(--green); background: var(--green-soft); cursor: default; }
+.object-card.incorrect { border-color: var(--red); background: var(--red-soft); animation: shake 500ms ease; }
+.checkmark { position: absolute; top: 12px; right: 12px; display: grid; width: 42px; height: 42px; place-items: center; border-radius: 50%; color: #fff; font-size: 1.6rem; font-weight: 900; background: var(--green); box-shadow: 0 8px 16px rgba(22,166,103,.35); animation: popIn 260ms ease; }
+
+/* Pantalla de felicitacion. */
+.end-screen { position: fixed; inset: 0; display: none; place-items: center; padding: 24px; background: rgba(11,44,72,.38); backdrop-filter: blur(8px); z-index: 10; }
+.end-screen.show { display: grid; }
+.end-card { width: min(520px, 100%); padding: 32px; border-radius: 8px; text-align: center; background: #fff; box-shadow: 0 28px 80px rgba(5,38,69,.32); animation: celebrateCard 480ms cubic-bezier(.2,.9,.2,1.2); }
+.party-badge { font-size: 4rem; animation: bounce 900ms ease infinite alternate; }
+.end-card h2 { margin: 8px 0; color: #0a6fc6; font-size: 2.8rem; }
+.end-card p { margin: 0 0 18px; color: var(--muted); font-size: 1.1rem; font-weight: 700; }
+.summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0; }
+.summary div { display: grid; gap: 5px; padding: 14px 10px; border-radius: 8px; background: #eef8ff; }
+.summary span { color: var(--muted); font-size: .86rem; font-weight: 800; }
+.summary strong { font-size: 1.35rem; }
+.final-message { color: var(--ink) !important; }
+.restart-button { min-height: 48px; padding: 0 26px; border: 0; border-radius: 8px; color: #fff; font-size: 1rem; font-weight: 900; background: #0a6fc6; box-shadow: 0 14px 26px rgba(10,111,198,.28); cursor: pointer; transition: transform 180ms ease, background-color 180ms ease; }
+.restart-button:hover, .restart-button:focus-visible { transform: translateY(-2px); background: #075ca5; outline: 3px solid rgba(10,111,198,.28); }
+
+/* Confeti generado desde JavaScript. */
+.confetti-piece { position: fixed; top: -16px; width: 12px; height: 18px; border-radius: 3px; pointer-events: none; z-index: 20; animation: confettiFall linear forwards; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+@keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-10px)} 40%{transform:translateX(10px)} 60%{transform:translateX(-7px)} 80%{transform:translateX(7px)} }
+@keyframes popIn { from{transform:scale(.35);opacity:0} to{transform:scale(1);opacity:1} }
+@keyframes celebrateCard { from{transform:translateY(18px) scale(.92);opacity:0} to{transform:translateY(0) scale(1);opacity:1} }
+@keyframes bounce { from{transform:translateY(0) rotate(-4deg)} to{transform:translateY(-8px) rotate(5deg)} }
+@keyframes confettiFall { to{transform:translate3d(var(--drift),110vh,0) rotate(720deg);opacity:.95} }
+
+@media (max-width: 980px) { .game-header{grid-template-columns:1fr} .score-panel{min-width:0} .cards-grid{grid-template-columns:repeat(3,minmax(150px,1fr))} }
+@media (max-width: 680px) { .game-shell{width:min(100% - 20px,1180px);padding-top:20px} .score-panel,.summary{grid-template-columns:repeat(2,1fr)} .score-item-wide{grid-column:1/-1} .cards-grid{grid-template-columns:repeat(2,minmax(130px,1fr));gap:12px} .object-card{min-height:220px;padding:14px 12px 16px} .object-card img{height:130px} .end-card{padding:24px 18px} }

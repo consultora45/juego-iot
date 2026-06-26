@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detectives de Dispositivos Inteligentes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Contenedor principal del juego. -->
+  <main class="game-shell">
+    <header class="game-header">
+      <div>
+        <p class="eyebrow">Juego educativo</p>
+        <h1>Detectives de dispositivos inteligentes</h1>
+      </div>
+
+      <!-- Marcador visible durante toda la partida. -->
+      <section class="score-panel" aria-label="Marcador del juego">
+        <div class="score-item score-item-wide"><span>Objetos encontrados</span><strong id="foundCounter">0 / 6</strong></div>
+        <div class="score-item"><span>Aciertos</span><strong id="hitsCounter">0</strong></div>
+        <div class="score-item"><span>Errores</span><strong id="errorsCounter">0</strong></div>
+        <div class="score-item"><span>Tiempo</span><strong id="timer">00:00</strong></div>
+      </section>
+    </header>
+
+    <p class="game-instruction">Elige solo los objetos que sean dispositivos inteligentes o conectados.</p>
+    <section id="cardsGrid" class="cards-grid" aria-label="Objetos para seleccionar"></section>
+    <p id="statusMessage" class="sr-only" aria-live="polite"></p>
+  </main>
+
+  <!-- Pantalla final que aparece cuando se encuentran los 6 objetos correctos. -->
+  <section id="endScreen" class="end-screen" aria-hidden="true">
+    <div class="end-card" role="dialog" aria-modal="true" aria-labelledby="endTitle">
+      <div class="party-badge" aria-hidden="true">🎉</div>
+      <h2 id="endTitle">¡Excelente!</h2>
+      <p>Has identificado todos los dispositivos inteligentes.</p>
+      <div class="summary" aria-label="Resumen de la partida">
+        <div><span>Tiempo:</span><strong id="finalTime">00:00</strong></div>
+        <div><span>Aciertos:</span><strong id="finalHits">6</strong></div>
+        <div><span>Errores:</span><strong id="finalErrors">0</strong></div>
+      </div>
+      <p class="final-message">¡Muy buen trabajo!</p>
+      <button id="restartButton" class="restart-button" type="button">Jugar otra vez</button>
+    </div>
+  </section>
+
+  <!-- Audios locales pedidos. JavaScript incluye una reserva si el navegador los bloquea. -->
+  <audio id="correctSound" src="sounds/correct.mp3" preload="auto"></audio>
+  <audio id="errorSound" src="sounds/error.mp3" preload="auto"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
